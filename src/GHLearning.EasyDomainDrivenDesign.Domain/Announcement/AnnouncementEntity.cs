@@ -14,7 +14,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 
 	private AnnouncementEntity()
 	{
-		Id = SequentialGuid.SequentialGuidGenerator.Instance.NewGuid();
+		Id = SequentialGuid.GuidV7.NewGuid();
 		Title = string.Empty;
 		Content = string.Empty;
 		Status = AnnouncementStatus.Draft;
@@ -48,7 +48,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 	DateTimeOffset publishAt,
 	DateTimeOffset? expireAt)
 	{
-		Id = SequentialGuid.SequentialGuidGenerator.Instance.NewGuid();
+		Id = SequentialGuid.GuidV7.NewGuid();
 		Title = title;
 		Content = content;
 		Status = AnnouncementStatus.Draft;
@@ -60,7 +60,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -88,7 +88,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -117,7 +117,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -138,7 +138,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -160,7 +160,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		AddDomainEvent(new AnnouncementPublishedDomainEvent(Id, Title));
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -180,7 +180,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -196,7 +196,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 		// 觸發 Domain Event
 		AddDomainEvent(
 			eventItem: new AnnouncementLogDomainEvent(
-				id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+				id: SequentialGuid.GuidV7.NewGuid(),
 				announcementId: Id,
 				status: Status.Name,
 				logAt: UpdatedAt));
@@ -212,7 +212,7 @@ public class AnnouncementEntity : Entity, IAggregateRoot
 			// 觸發 Domain Event
 			AddDomainEvent(
 				eventItem: new AnnouncementLogDomainEvent(
-					id: SequentialGuid.SequentialGuidGenerator.Instance.NewGuid(),
+					id: SequentialGuid.GuidV7.NewGuid(),
 					announcementId: Id,
 					status: Status.Name,
 					logAt: UpdatedAt));
