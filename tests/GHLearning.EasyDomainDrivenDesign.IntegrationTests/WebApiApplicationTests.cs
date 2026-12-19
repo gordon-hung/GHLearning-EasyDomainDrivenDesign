@@ -26,7 +26,8 @@ internal class WebApiApplicationTests(Action<IWebHostBuilder>? webHostConfigure 
 			.ConfigureServices(services => _ = services.AddSingleton<IConfigureOptions<OtlpExporterOptions>>(
 				sp => new ConfigureNamedOptions<OtlpExporterOptions>(
 					Options.DefaultName,
-					exporterOptions => exporterOptions.TimeoutMilliseconds = 0)));
+					// OpenTelemetry 1.22 會把此值設定到 HttpClient.Timeout，必須大於 0；設為 1ms 讓測試不等待匯出
+					exporterOptions => exporterOptions.TimeoutMilliseconds = 1)));
 
 		webHostConfigure?.Invoke(builder);
 	}
