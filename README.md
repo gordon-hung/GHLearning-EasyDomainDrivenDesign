@@ -1,56 +1,80 @@
-# GHLearning-EasyDomainDrivenDesign
+# ghlearning-easydomaindrivendesign
 
-[![.NET](https://github.com/gordon-hung/GHLearning-EasyDomainDrivenDesign/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/GHLearning-EasyDomainDrivenDesign/actions/workflows/dotnet.yml)
+[![.NET](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easydomaindrivendesign) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign)
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/GHLearning-EasyDomainDrivenDesign)
+**English** | [繁體中文](README.zh-TW.md)
 
-[![codecov](https://codecov.io/github/gordon-hung/GHLearning-EasyDomainDrivenDesign/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/GHLearning-EasyDomainDrivenDesign)
+## Overview
 
-## 專案簡介
+This project uses an **announcement management system** as its example, implementing CRUD plus a full lifecycle (draft → pending → published → archived). It shows how **Domain-Driven Design and Clean Architecture** help build a maintainable, extensible back end.
 
-本專案以「公告管理系統」為例，實作了 CRUD 與完整生命週期（草稿 → 發布 → 歸檔）。重點在於展示 **DDD 與 Clean Architecture** 如何協助建立可維護、可擴充的後端系統架構。
+## Core design
 
-## 核心設計
+* **Clean Architecture layers**: Domain, Application, Infrastructure, Web API
+* **DDD building blocks**: entities, value objects, repositories, aggregate roots, domain events
+* **CQRS**: commands and queries separated with MediatR
+* **Event-driven**: domain events published and handled through RabbitMQ (MassTransit)
+* **Persistence**: repositories implemented on MongoDB (EF Core provider), with FusionCache + Redis for caching
 
-* **Clean Architecture 分層**：Domain、Application、Infrastructure、Web API
-* **DDD 元件**：實體 (Entity)、值物件 (Value Object)、Repository、聚合根、領域事件
-* **CQRS 模式**：以 MediatR 分離 Command / Query
-* **事件驅動**：透過 RabbitMQ 發佈與處理領域事件
-* **資料持久化**：使用 MongoDB 實作 Repository
+## Tech stack
 
-## 技術棧
+| Component | Technology |
+|---|---|
+| Platform | .NET 11 / ASP.NET Core Web API |
+| Commands / queries | MediatR 12 |
+| Database | MongoDB (`MongoDB.EntityFrameworkCore`) |
+| Messaging | RabbitMQ via MassTransit 8 |
+| Caching | FusionCache with a Redis backplane |
+| Observability | OpenTelemetry, Serilog (Seq), Sentry, Prometheus |
+| API docs | OpenAPI + Scalar |
+| Tests | xUnit + NSubstitute, `Microsoft.AspNetCore.Mvc.Testing` |
 
-
-| 元件      | 技術                |
-| --------- | ------------------- |
-| 平台      | .NET 9.0            |
-| 命令/查詢 | MediatR             |
-| 資料庫    | MongoDB             |
-| 訊息佇列  | RabbitMQ            |
-| 測試      | xUnit + NSubstitute |
-
-## 專案結構
+## Project structure
 
 ```
-📁 Domain          // 核心領域模型、值物件、領域事件
-📁 Application     // Commands、Queries、應用邏輯
-📁 Infrastructure  // MongoDB、外部整合
-📁 WebApi          // RESTful API
-📁 Tests           // 單元與領域測試
+src/GHLearning.EasyDomainDrivenDesign.Domain          core domain model, value objects, domain events
+src/GHLearning.EasyDomainDrivenDesign.Application     commands, queries, application logic
+src/GHLearning.EasyDomainDrivenDesign.Infrastructure  MongoDB, RabbitMQ, Redis and other integrations
+src/GHLearning.EasyDomainDrivenDesign.SharedKernel    shared building blocks
+src/GHLearning.EasyDomainDrivenDesign.WebApi          RESTful API
+tests/                                                application and integration tests
 ```
 
-## 快速開始
+## Endpoints
 
-1. 安裝 **.NET 9.0**、**MongoDB**、**RabbitMQ**
-2. Clone 專案並設定 `appsettings.json`
-3. 執行 **WebApi** 專案，使用 Swagger 或 Postman 測試端點
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/api/Announcement` | Create a draft announcement |
+| `GET` | `/api/Announcement/{id}` | Get an announcement |
+| `PUT` | `/api/Announcement/{id}` | Update an announcement |
+| `DELETE` | `/api/Announcement/{id}` | Delete an announcement |
+| `POST` | `/api/Announcement/{id}/pending` | Move to pending |
+| `POST` | `/api/Announcement/{id}/Published` | Publish |
+| `POST` | `/api/Announcement/{id}/Archived` | Archive |
 
-## 學習重點
+## Getting started
 
-* 建立以 **領域為中心** 的業務邏輯
-* 運用 **CQRS + 事件驅動** 提升系統擴展性
-* 撰寫可測試、易維護的架構
+1. Install the [.NET 11 SDK](https://dotnet.microsoft.com/download) and run **MongoDB**, **Redis** and **RabbitMQ** (for example with [ghlearning-easydocker](https://github.com/gordon-hung/ghlearning-easydocker)).
+2. Clone the repository and adjust `appsettings.json`.
+3. Build, test and run the Web API, then try the endpoints with Scalar or Postman.
 
-## 授權
+```bash
+dotnet restore
+dotnet build
+dotnet test
+dotnet run --project src/GHLearning.EasyDomainDrivenDesign.WebApi
+```
 
-本專案採用 MIT 授權，詳見 [LICENSE](https://chatgpt.com/c/LICENSE)。
+## Learning goals
+
+* Build **domain-centred** business logic
+* Use **CQRS + event-driven** design to improve scalability
+* Write a testable, maintainable architecture
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.

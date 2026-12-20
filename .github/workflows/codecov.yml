@@ -38,4 +38,4 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
             token: ${{ secrets.CODECOV_TOKEN }}
-            slug: gordon-hung/GHLearning-EasyDomainDrivenDesign
+            slug: gordon-hung/ghlearning-easydomaindrivendesign
