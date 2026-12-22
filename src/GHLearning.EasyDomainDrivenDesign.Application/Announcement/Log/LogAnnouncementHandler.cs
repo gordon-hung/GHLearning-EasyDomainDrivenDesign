@@ -19,7 +19,7 @@ internal class LogAnnouncementHandler(
 			id: request.Id,
 			announcementId: request.AnnouncementId,
 			status: request.Status,
-			logdAt: DateTimeOffset.UtcNow);
+			logdAt: request.LogdAt);
 
 		await repository.AddAsync(entity, cancellationToken).ConfigureAwait(false);
 		await repository.UnitOfWork.SaveEntitiesAsync(cancellationToken).ConfigureAwait(false);

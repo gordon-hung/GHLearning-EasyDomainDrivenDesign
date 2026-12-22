@@ -48,11 +48,12 @@ public class LogAnnouncementHandlerTests
 		var logId = Guid.NewGuid();
 		var announcementId = Guid.NewGuid();
 		var status = AnnouncementStatus.Published;
+		var logdAt = new DateTimeOffset(2026, 1, 2, 3, 4, 5, TimeSpan.Zero);
 		var notification = new LogAnnouncementNotification(
 			logId,
 			announcementId,
 			status,
-			DateTimeOffset.UtcNow);
+			logdAt);
 
 		var fakeRepository = Substitute.For<IAnnouncementLogRepository>();
 		fakeRepository.GetAsync(logId, Arg.Any<CancellationToken>())
@@ -72,7 +73,8 @@ public class LogAnnouncementHandlerTests
 		await fakeRepository.Received(1).AddAsync(Arg.Is<AnnouncementLogEntity>(e =>
 			e.Id == logId &&
 			e.AnnouncementId == announcementId &&
-			e.Status == status), Arg.Any<CancellationToken>());
+			e.Status == status &&
+			e.LogdAt == logdAt), Arg.Any<CancellationToken>());
 		await fakeRepository.UnitOfWork.Received(1).SaveEntitiesAsync(Arg.Any<CancellationToken>());
 	}
 }
