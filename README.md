@@ -1,6 +1,6 @@
-# ghlearning-easydomaindrivendesign
+# ghlearning-ddd-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easydomaindrivendesign) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign)
+[![.NET](https://github.com/gordon-hung/ghlearning-ddd-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-ddd-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-ddd-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-ddd-sample/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/ghlearning-ddd-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -32,11 +32,11 @@ This project uses an **announcement management system** as its example, implemen
 ## Project structure
 
 ```
-src/GHLearning.EasyDomainDrivenDesign.Domain          core domain model, value objects, domain events
-src/GHLearning.EasyDomainDrivenDesign.Application     commands, queries, application logic
-src/GHLearning.EasyDomainDrivenDesign.Infrastructure  MongoDB, RabbitMQ, Redis and other integrations
-src/GHLearning.EasyDomainDrivenDesign.SharedKernel    shared building blocks
-src/GHLearning.EasyDomainDrivenDesign.WebApi          RESTful API
+src/GHLearning.DomainDrivenDesignSample.Domain          core domain model, value objects, domain events
+src/GHLearning.DomainDrivenDesignSample.Application     commands, queries, application logic
+src/GHLearning.DomainDrivenDesignSample.Infrastructure  MongoDB, RabbitMQ, Redis and other integrations
+src/GHLearning.DomainDrivenDesignSample.SharedKernel    shared building blocks
+src/GHLearning.DomainDrivenDesignSample.WebApi          RESTful API
 tests/                                                application and integration tests
 ```
 
@@ -62,7 +62,7 @@ tests/                                                application and integratio
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyDomainDrivenDesign.WebApi
+dotnet run --project src/GHLearning.DomainDrivenDesignSample.WebApi
 ```
 
 ## Learning goals

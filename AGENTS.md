@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-easydomaindrivendesign**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-ddd-sample**.
 
 ## Read the README first
 
@@ -15,18 +15,18 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-easydomaindrivendesign`
-- Solution: `GHLearning.EasyDomainDrivenDesign.sln`
+- GitHub: `gordon-hung/ghlearning-ddd-sample`
+- Solution: `GHLearning.DomainDrivenDesignSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.EasyDomainDrivenDesign.Application/GHLearning.EasyDomainDrivenDesign.Application.csproj` (library/app)
-  - `src/GHLearning.EasyDomainDrivenDesign.Domain/GHLearning.EasyDomainDrivenDesign.Domain.csproj` (library/app)
-  - `src/GHLearning.EasyDomainDrivenDesign.Infrastructure/GHLearning.EasyDomainDrivenDesign.Infrastructure.csproj` (library/app)
-  - `src/GHLearning.EasyDomainDrivenDesign.SharedKernel/GHLearning.EasyDomainDrivenDesign.SharedKernel.csproj` (library/app)
-  - `src/GHLearning.EasyDomainDrivenDesign.WebApi/GHLearning.EasyDomainDrivenDesign.WebApi.csproj` (web)
-  - `tests/GHLearning.EasyDomainDrivenDesign.ApplicationTests/GHLearning.EasyDomainDrivenDesign.ApplicationTests.csproj` (tests)
-  - `tests/GHLearning.EasyDomainDrivenDesign.IntegrationTests/GHLearning.EasyDomainDrivenDesign.IntegrationTests.csproj` (tests)
+  - `src/GHLearning.DomainDrivenDesignSample.Application/GHLearning.DomainDrivenDesignSample.Application.csproj` (library/app)
+  - `src/GHLearning.DomainDrivenDesignSample.Domain/GHLearning.DomainDrivenDesignSample.Domain.csproj` (library/app)
+  - `src/GHLearning.DomainDrivenDesignSample.Infrastructure/GHLearning.DomainDrivenDesignSample.Infrastructure.csproj` (library/app)
+  - `src/GHLearning.DomainDrivenDesignSample.SharedKernel/GHLearning.DomainDrivenDesignSample.SharedKernel.csproj` (library/app)
+  - `src/GHLearning.DomainDrivenDesignSample.WebApi/GHLearning.DomainDrivenDesignSample.WebApi.csproj` (web)
+  - `tests/GHLearning.DomainDrivenDesignSample.ApplicationTests/GHLearning.DomainDrivenDesignSample.ApplicationTests.csproj` (tests)
+  - `tests/GHLearning.DomainDrivenDesignSample.IntegrationTests/GHLearning.DomainDrivenDesignSample.IntegrationTests.csproj` (tests)
 
 ## Build and test
 

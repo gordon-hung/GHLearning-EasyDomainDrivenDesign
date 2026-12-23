@@ -1,6 +1,6 @@
-# ghlearning-easydomaindrivendesign
+# ghlearning-ddd-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easydomaindrivendesign/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-easydomaindrivendesign) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/ghlearning-easydomaindrivendesign)
+[![.NET](https://github.com/gordon-hung/ghlearning-ddd-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-ddd-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-ddd-sample) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-ddd-sample/graph/badge.svg?token=QyVN42dffl)](https://codecov.io/github/gordon-hung/ghlearning-ddd-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -32,11 +32,11 @@
 ## 專案結構
 
 ```
-src/GHLearning.EasyDomainDrivenDesign.Domain          核心領域模型、值物件、領域事件
-src/GHLearning.EasyDomainDrivenDesign.Application     Commands、Queries、應用邏輯
-src/GHLearning.EasyDomainDrivenDesign.Infrastructure  MongoDB、RabbitMQ、Redis 等外部整合
-src/GHLearning.EasyDomainDrivenDesign.SharedKernel    共用元件
-src/GHLearning.EasyDomainDrivenDesign.WebApi          RESTful API
+src/GHLearning.DomainDrivenDesignSample.Domain          核心領域模型、值物件、領域事件
+src/GHLearning.DomainDrivenDesignSample.Application     Commands、Queries、應用邏輯
+src/GHLearning.DomainDrivenDesignSample.Infrastructure  MongoDB、RabbitMQ、Redis 等外部整合
+src/GHLearning.DomainDrivenDesignSample.SharedKernel    共用元件
+src/GHLearning.DomainDrivenDesignSample.WebApi          RESTful API
 tests/                                                應用層與整合測試
 ```
 
@@ -62,7 +62,7 @@ tests/                                                應用層與整合測試
 dotnet restore
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.EasyDomainDrivenDesign.WebApi
+dotnet run --project src/GHLearning.DomainDrivenDesignSample.WebApi
 ```
 
 ## 學習重點

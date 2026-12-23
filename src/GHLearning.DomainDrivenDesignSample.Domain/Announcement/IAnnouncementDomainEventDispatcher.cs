@@ -1,0 +1,5 @@
+﻿using GHLearning.DomainDrivenDesignSample.Domain.SeedWork;
+
+namespace GHLearning.DomainDrivenDesignSample.Domain.Announcement;
+
+public interface IAnnouncementDomainEventDispatcher : IDomainEventDispatcher;
